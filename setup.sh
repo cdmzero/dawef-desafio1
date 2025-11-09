@@ -8,24 +8,35 @@ SERVER_HOST="127.0.0.1"
 SERVER_PORT="9001"
 SERVER_URL="http://${SERVER_HOST}:${SERVER_PORT}/admin"
 
+if command -v python3 >/dev/null 2>&1; then
+  BOOTSTRAP_PYTHON="python3"
+elif command -v python >/dev/null 2>&1; then
+  BOOTSTRAP_PYTHON="python"
+else
+  echo "No se encontró un intérprete de Python (python3 ni python)" >&2
+  exit 1
+fi
+
 cd "$PROJECT_ROOT"
 
 if [ ! -d "$VENV_PATH" ]; then
-  python3 -m venv "$VENV_PATH"
+  "$BOOTSTRAP_PYTHON" -m venv "$VENV_PATH"
 fi
 
 # shellcheck disable=SC1090
 source "$VENV_PATH/bin/activate"
 
+PYTHON_BIN="$VENV_PATH/bin/python"
+
 if [ -f "$PROJECT_ROOT/requirements.txt" ]; then
-  pip install --quiet --requirement "$PROJECT_ROOT/requirements.txt"
+  "$PYTHON_BIN" -m pip install --quiet --requirement "$PROJECT_ROOT/requirements.txt"
 else
-  pip install --quiet django==5.2.8
+  "$PYTHON_BIN" -m pip install --quiet django==5.2.8
 fi
 
-python "$PROJECT_ROOT/manage.py" migrate
+"$PYTHON_BIN" "$PROJECT_ROOT/manage.py" migrate
 
-python "$PROJECT_ROOT/manage.py" runserver "${SERVER_HOST}:${SERVER_PORT}" &
+"$PYTHON_BIN" "$PROJECT_ROOT/manage.py" runserver "${SERVER_HOST}:${SERVER_PORT}" &
 SERVER_PID=$!
 
 cleanup() {
