@@ -224,6 +224,8 @@ class Card(models.Model):
         
         return round(weighted_sum, 2)
 
+
+
     @property
     def overall_rating(self):
         """
@@ -267,6 +269,75 @@ class Team(models.Model):
 
     def __str__(self):
         return self.name
+
+
+def calculate_rating_players_team(self):
+        """
+        Calcula la nota general de los jugadores de un equipo
+        Retorna un valor entre 0 y 100.
+        """
+
+def calculate_team_rating(self):
+        """
+        Calcula la nota general del equipo
+        Retorna una lista de valores. 
+        1. Media global del equipo. 
+        2. Numero de jugadores del equipo.
+        3. Numero de estrellas
+        """
+        # Valida si el equipo cumple con la composicion necesaria de jugadores en sus respectivas posiciones
+        validated_team = self.validate_team_composition()
+        
+        # Si cumple con la validacion de equipo debemos calcular la media global.   
+        if validated_team:
+           
+             # Sumamos las notas de todos jugadores de ese equipo y dividimos por el mismo numero. 
+
+            existing_team_players = self.team.team_cards
+            total_players = existing_team_players.count()
+
+            general_mark == 0;
+            star_rating == 2;
+            response = [];
+
+            # Recorremos todos los jugadores del equipo calculando su nota y lo suma a la variable
+            for tp in existing_team_players:
+                general_mark += self.overall_rating(tp)
+            team_mark == general_mark / total_players
+
+            # Sacamos dos decimales.
+            team_mark = round(team_mark, 2)
+
+            response.append.team_mark
+            response.append.total_players
+
+            # Vamos a calificar las estrellas del equipo con base a la nota obtenida del equipo
+            if team_mark >= 0.00 <= 19.00:
+                star_rating = 1
+            elif team_mark >= 20.00 <= 39.00:
+                star_rating == 2
+            elif team_mark >= 40.00 <= 59.00:
+                star_rating = 3
+            elif team_mark >= 60.00 <=79.00:
+                star_rating = 4
+            else:
+                star_rating = 5
+
+            response.append.star_rating
+
+            return response
+        
+        else:
+            error = print("No es posible calcular la media del equipo porque no cumple con la composicion necesaria de jugadores")
+            
+            return error
+            
+   
+
+
+
+
+
 
 
 class TeamCard(models.Model):
